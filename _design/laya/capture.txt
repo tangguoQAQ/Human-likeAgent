@@ -1,0 +1,7 @@
+已就绪，输入 /exit 退出。score 是分类分数，非概率。
+{"invoke_slow": false, "route_source": "model", "score": -1.670239073217307, "ms": 4.69}
+{"invoke_slow": true, "route_source": "model", "score": 0.7510726320061956, "ms": 4.297}
+{"invoke_slow": true, "route_source": "explicit_mode", "score": null, "ms": 0.193}
+{"invoke_slow": false, "route_source": "explicit_mode", "score": null, "ms": 0.015}
+{"invoke_slow": false, "route_source": "literal_repeat", "score": null, "ms": 0.005}
+{"invoke_slow": true, "reason": "超过128 token，转慢循环"}

@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Local Laya route_v3 interactive result",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "invoke_slow": {
+          "const": true
+        },
+        "route_source": {
+          "const": "model"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "invoke_slow",
+        "route_source",
+        "score",
+        "ms"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "invoke_slow": {
+          "const": false
+        },
+        "route_source": {
+          "const": "model"
+        },
+        "score": {
+          "type": "number",
+          "exclusiveMaximum": 0
+        },
+        "ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "invoke_slow",
+        "route_source",
+        "score",
+        "ms"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "invoke_slow": {
+          "type": "boolean"
+        },
+        "route_source": {
+          "const": "explicit_mode"
+        },
+        "score": {
+          "type": "null"
+        },
+        "ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "invoke_slow",
+        "route_source",
+        "score",
+        "ms"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "invoke_slow": {
+          "const": false
+        },
+        "route_source": {
+          "const": "literal_repeat"
+        },
+        "score": {
+          "type": "null"
+        },
+        "ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "invoke_slow",
+        "route_source",
+        "score",
+        "ms"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "invoke_slow": {
+          "const": true
+        },
+        "reason": {
+          "const": "超过128 token，转慢循环"
+        }
+      },
+      "required": [
+        "invoke_slow",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

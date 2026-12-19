@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="">
+<title>HLA MVP Interface Reference</title>
+<style>
+:root {
+    --ink: #18212b;
+    --muted: #5b6776;
+    --paper: #f7f9fc;
+    --panel: #ffffff;
+    --line: #d8e0ea;
+    --navy: #0f2a4a;
+    --blue: #155a9c;
+    --blue-soft: #eaf3fb;
+    --code-bg: #111c2a;
+    --code-ink: #e7eef7;
+    --tag-bg: #e8f2e8;
+    --tag-ink: #1e5b2d;
+    --warn-bg: #fff4df;
+    --warn-ink: #7a4b00;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  code, pre {
+    font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+  }
+
+  code {
+    padding: 0.08em 0.32em;
+    border-radius: 4px;
+    background: #eef2f7;
+    font-size: 0.92em;
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .top {
+    padding: 28px 36px 24px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0d223b, #164b80);
+    border-bottom: 4px solid #2f7cc0;
+  }
+
+  .top .eyebrow {
+    margin: 0 0 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+
+  .top h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    line-height: 1.2;
+  }
+
+  .top .subtitle {
+    margin: 8px 0 0;
+    font-size: 1rem;
+    opacity: 0.92;
+  }
+
+  .top .meta {
+    margin: 10px 0 0;
+    font-size: 0.84rem;
+    opacity: 0.78;
+  }
+
+  .top a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+  .top code {
+    color: inherit;
+    background: rgba(255, 255, 255, 0.13);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 24px 18px 32px 24px;
+    border-right: 1px solid var(--line);
+    background: #f2f6fa;
+  }
+
+  nav h2 {
+    margin: 18px 0 6px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  nav h2:first-child { margin-top: 0; }
+
+  nav ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav li { margin: 0; }
+
+  nav a {
+    display: block;
+    padding: 5px 10px;
+    border-left: 3px solid transparent;
+    border-radius: 0 4px 4px 0;
+    color: #26384c;
+    font-size: 0.9rem;
+  }
+
+  nav a:hover {
+    color: var(--blue);
+    background: #e5eef7;
+    text-decoration: none;
+  }
+
+  nav .nav-top { margin-bottom: 4px; }
+
+  main {
+    min-width: 0;
+    padding: 28px 38px 70px;
+  }
+
+  section { scroll-margin-top: 16px; }
+
+  h3[id] { scroll-margin-top: 16px; }
+
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--navy);
+    color: var(--navy);
+    font-size: 1.42rem;
+    line-height: 1.25;
+  }
+
+  .kind {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  h3 {
+    margin: 24px 0 8px;
+    color: #1c3350;
+    font-size: 1.03rem;
+  }
+
+  p { margin: 8px 0 12px; }
+
+  ul, ol { margin: 8px 0 14px; padding-left: 1.35rem; }
+  li { margin: 4px 0; }
+
+  .lead {
+    color: #334558;
+    font-size: 1.02rem;
+  }
+
+  .section-note {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+    color: #364b61;
+    font-size: 0.9rem;
+  }
+
+  .stats span + span::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--muted);
+  }
+
+  .group-block { margin: 26px 0 30px; }
+
+  .group-heading h3 {
+    margin: 0 0 2px;
+    color: var(--navy);
+    font-size: 1.1rem;
+  }
+
+  .group-heading p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .type-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 15px 16px 13px;
+    border: 1px solid var(--line);
+    border-top: 4px solid #4d8cc4;
+    border-radius: 8px;
+    background: var(--panel);
+    color: inherit;
+    box-shadow: 0 1px 2px rgba(15, 42, 74, 0.05);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+
+  .type-card:hover {
+    border-color: #8fb9dc;
+    border-top-color: var(--blue);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(15, 42, 74, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  .type-card h4 {
+    margin: 0;
+    color: var(--navy);
+    font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+    font-size: 1rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .type-card p {
+    flex: 1;
+    margin: 0;
+    color: #425365;
+    font-size: 0.88rem;
+  }
+
+  .member-preview {
+    margin: 2px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px dashed var(--line);
+    list-style: none;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .member-preview li { margin: 2px 0; overflow-wrap: anywhere; }
+
+  .member-preview code {
+    padding: 0;
+    background: transparent;
+    color: #34485c;
+    font-size: 0.8rem;
+  }
+
+  .member-preview .more {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .card-link {
+    margin-top: 2px;
+    color: var(--blue);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .relation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .relation-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    font-size: 0.9rem;
+  }
+
+  .rel-type { overflow-wrap: anywhere; }
+
+  .rel-type code { background: #eef4fa; color: #0e3c68; }
+
+  .rel-label {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef2f6;
+    color: #42566b;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .relation-list li[data-kind="implements"] .rel-label { background: #e8f2e8; color: var(--tag-ink); }
+  .relation-list li[data-kind="produces"] .rel-label { background: #fff1dc; color: #7a4b00; }
+  .relation-list li[data-kind="returns"] .rel-label { background: #fff1dc; color: #7a4b00; }
+  .relation-list li[data-kind="owns"] .rel-label { background: #e8eefb; color: #274b86; }
+  .relation-list li[data-kind="uses"] .rel-label { background: #eaf3fb; color: #155a9c; }
+
+  .declaration {
+    overflow-x: auto;
+    margin: 12px 0 16px;
+    padding: 15px 18px;
+    border-radius: 8px;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  .tok-keyword { color: #0b5cad; font-weight: 600; }
+  .tok-type { color: #7c3aed; }
+  .tok-string { color: #0f7b4f; }
+  .tok-number { color: #b45309; }
+  .tok-comment { color: #6b7c93; font-style: italic; }
+  .tok-function { color: #0e7490; }
+  .declaration .tok-keyword { color: #79c0ff; }
+  .declaration .tok-type { color: #d2a8ff; }
+  .declaration .tok-string { color: #7ee787; }
+  .declaration .tok-number { color: #ffa657; }
+  .declaration .tok-comment { color: #8b949e; }
+  .declaration .tok-function { color: #56d4dd; }
+
+  .member {
+    margin: 12px 0;
+    padding: 12px 16px 10px;
+    border: 1px solid var(--line);
+    border-left: 4px solid #4d8cc4;
+    border-radius: 6px;
+    background: var(--panel);
+  }
+
+  .member-sig {
+    margin: 0 0 8px;
+    color: #0e3c68;
+    font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .member p { margin: 6px 0; }
+
+  .detail-list { margin: 6px 0 4px; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
+
+  .tag {
+    display: inline-block;
+    margin: 0;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--tag-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .note, .callout {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-left: 4px solid #d28a16;
+    border-radius: 0 6px 6px 0;
+    background: var(--warn-bg);
+    color: #4f3508;
+  }
+
+  .note strong { color: var(--warn-ink); }
+
+  .note-warning {
+    border-left-color: #b83a2e;
+    background: #fff0ee;
+    color: #5a1f18;
+  }
+
+  .note-warning strong { color: #8d2a20; }
+
+  .note-todo {
+    border-left-color: #c27b00;
+    background: #fff6e5;
+    color: #5f3d00;
+  }
+
+  .note-todo strong { color: var(--warn-ink); }
+
+  .callout {
+    border: 1px solid #b7d2ea;
+    border-left: 4px solid #4d8cc4;
+    border-radius: 0 6px 6px 0;
+    background: #edf6fd;
+    color: #173b5c;
+  }
+
+  .callout strong { color: #0e3c68; }
+
+  .type-detail { margin: 0 0 40px; }
+
+  .example { margin: 22px 0 0; }
+
+  .example h3 { margin-top: 16px; }
+
+  .member-empty { color: var(--muted); font-style: italic; }
+
+  .rule {
+    height: 1px;
+    margin: 30px 0;
+    border: 0;
+    background: var(--line);
+  }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav {
+      position: static;
+      height: auto;
+      padding: 14px 20px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    nav h2 { margin-top: 12px; }
+    nav ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 6px;
+    }
+    nav a {
+      border-left: 0;
+      border-bottom: 2px solid transparent;
+      padding: 3px 7px;
+    }
+    main { padding: 22px 20px 54px; }
+    .top { padding: 22px 20px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .type-card { transition: none; }
+    .type-card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<!-- Single-file interface reference. Edit only the JSON block with id "api-data"; CSS and renderer JS are inline. -->
+<header id="top" class="top">
+  <p class="eyebrow">HLA · Minimum Viable Prototype</p>
+  <h1>HLA MVP Interface Reference</h1>
+  <p class="subtitle">Loading inline interface data…</p>
+</header>
+
+<div class="layout">
+  <nav id="nav" aria-label="Interface reference sections"></nav>
+  <main id="main">
+    <noscript><div class="note note-warning"><strong>JavaScript is disabled.</strong> This page renders its inline JSON data with inline JavaScript on load. Enable JavaScript to view the interface reference.</div></noscript>
+  </main>
+</div>
+
+<!-- =========================================================================
+     EDIT ONLY THE JSON BELOW (between the opening and closing script tags).
+     Everything else in this file is the renderer: inline CSS and inline JS.
+     ========================================================================= -->
+<script type="application/json" id="api-data">
+{
+  "schemaVersion": 1,
+  "document": {
+    "title": "HLA MVP Interface Reference",
+    "eyebrow": "HLA · Minimum Viable Prototype",
+    "subtitle": "English · Javadoc-style · TypeScript on Bun",
+    "summary": "Modular perception inputs feed one chat perception at a time into the Fast Loop. The loop makes one binary decision and returns to IDLE.",
+    "designDocument": "../minimun-viable-prototype.md"
+  },
+  "groups": [
+    {
+      "id": "perception",
+      "name": "Perception",
+      "order": 1,
+      "summary": "Modular perception inputs. Sensors actively push perceptions into a strict FIFO stream."
+    },
+    {
+      "id": "decision",
+      "name": "Decision",
+      "order": 2,
+      "summary": "The binary decision result and the client for the external decision model service."
+    },
+    {
+      "id": "runtime",
+      "name": "HLA Runtime",
+      "order": 3,
+      "summary": "Owns configuration, lifecycle, logging, and the one-perception Fast Loop."
+    }
+  ],
+  "types": [
+    {
+      "id": "chat-perception",
+      "name": "ChatPerception",
+      "kind": "interface",
+      "group": "perception",
+      "order": 1,
+      "tags": ["MVP"],
+      "summary": "Plain data for one user chat message.",
+      "description": "The only perception type implemented by the MVP. Stream push order defines time order; no timestamp or identifier field is required.",
+      "generics": [],
+      "extends": [],
+      "implements": [],
+      "members": [
+        {
+          "kind": "field",
+          "signature": "readonly text: string",
+          "summary": "The raw user message."
+        },
+        {
+          "kind": "field",
+          "signature": "readonly context: string",
+          "summary": "Optional chat context.",
+          "details": [
+            "`ChatPerceptionSensor` normalizes an omitted context to the empty string `\"\"`."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perception-stream",
+      "name": "PerceptionStream",
+      "kind": "class",
+      "group": "perception",
+      "order": 2,
+      "tags": ["MVP"],
+      "summary": "Time-ordered, strict FIFO stream from sensors to the Fast Loop.",
+      "description": "The stream is unbounded in the MVP. Backlog management is out of MVP scope; when perceptions do accumulate, removal order is still strict FIFO.",
+      "generics": ["P"],
+      "extends": [],
+      "implements": [],
+      "members": [
+        {
+          "kind": "method",
+          "signature": "push(perception: P): void",
+          "summary": "Appends a perception to the tail and wakes a waiting `pop()`.",
+          "details": [
+            "Never drops, merges, or reorders an accepted perception.",
+            "Throws after `close()`."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "pop(): Promise<P>",
+          "summary": "Removes and returns the earliest pushed remaining perception.",
+          "details": [
+            "If the stream is empty, waits until a perception is pushed.",
+            "Preserves strict FIFO order across all pushes and pops.",
+            "Rejects if the stream is closed while waiting or is already closed."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "close(): void",
+          "summary": "Closes the stream.",
+          "details": [
+            "Later `push()` calls throw.",
+            "Pending and later `pop()` calls reject.",
+            "The Fast Loop treats a closed stream as normal shutdown, not as a run error."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perception-sensor",
+      "name": "PerceptionSensor",
+      "kind": "interface",
+      "group": "perception",
+      "order": 3,
+      "tags": ["MVP"],
+      "summary": "Common lifecycle contract for a modular perception input.",
+      "description": "A sensor actively pushes perceptions into the stream passed to `start()`; the stream never pulls from the sensor. Future perception types implement this same boundary.",
+      "generics": ["P"],
+      "extends": [],
+      "implements": [],
+      "members": [
+        {
+          "kind": "method",
+          "signature": "start(stream: PerceptionStream<P>): Promise<void>",
+          "summary": "Binds the sensor to `stream` and begins delivering perceptions.",
+          "details": [
+            "Resolves when the sensor is ready to deliver."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "stop(): Promise<void>",
+          "summary": "Stops delivery and detaches the sensor.",
+          "details": [
+            "No further perceptions are pushed after the returned promise resolves."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-perception-sensor",
+      "name": "ChatPerceptionSensor",
+      "kind": "class",
+      "group": "perception",
+      "order": 4,
+      "tags": ["MVP"],
+      "summary": "MVP chat sensor that converts user messages into `ChatPerception` values.",
+      "description": "It pushes each converted perception into its attached stream. In the MVP, the chat source is the caller or the test; there is no network or UI transport.",
+      "generics": [],
+      "extends": [],
+      "implements": ["PerceptionSensor<ChatPerception>"],
+      "members": [
+        {
+          "kind": "method",
+          "signature": "start(stream: PerceptionStream<ChatPerception>): Promise<void>",
+          "summary": "Binds this sensor to the runtime's chat stream.",
+          "details": [
+            "Resolves when the sensor can accept messages."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "stop(): Promise<void>",
+          "summary": "Stops accepting messages and detaches from the stream.",
+          "details": [
+            "Any later `receive()` throws."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "receive(text: string, context?: string): void",
+          "summary": "Reports one incoming user message and synchronously pushes `{ text, context: context ?? \"\" }` to the attached stream.",
+          "details": [
+            "The sensor never calls the Fast Loop or the decision client.",
+            "Throws if the sensor has not been started or has been stopped.",
+            "Does not wait for evaluation; tests await the decision through `HlaRuntime.fastLoop.__nextDecision()`."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "kind": "info",
+          "title": "Boundary rule.",
+          "text": "The push into `PerceptionStream` is the sensor's responsibility. Tests and callers report messages through `receive()`; they do not construct a stream or push into it themselves."
+        },
+        {
+          "kind": "todo",
+          "title": "TODO",
+          "text": "Connect a production chat transport."
+        }
+      ]
+    },
+    {
+      "id": "decision-result",
+      "name": "DecisionResult",
+      "kind": "interface",
+      "group": "decision",
+      "order": 1,
+      "tags": ["MVP"],
+      "summary": "The existing model result object, preserved without renaming fields.",
+      "description": "`invoke_slow` is the binary decision. Diagnostic fields stay available for mismatch reports.",
+      "generics": [],
+      "extends": [],
+      "implements": [],
+      "members": [
+        {
+          "kind": "field",
+          "signature": "readonly invoke_slow: boolean",
+          "summary": "The decision: `false` means simple reflex; `true` means escalate to the slow loop.",
+          "details": [
+            "The MVP does not execute either outcome."
+          ]
+        },
+        {
+          "kind": "field",
+          "signature": "readonly route_source?: string",
+          "summary": "How the result was routed.",
+          "details": [
+            "Existing values include `model`, `explicit_mode`, and `literal_repeat`."
+          ]
+        },
+        {
+          "kind": "field",
+          "signature": "readonly score?: number | null",
+          "summary": "Model score when applicable; `null` for non-model route sources; absent for results that do not provide a score."
+        },
+        {
+          "kind": "field",
+          "signature": "readonly ms?: number",
+          "summary": "Model-side elapsed time when provided."
+        },
+        {
+          "kind": "field",
+          "signature": "readonly reason?: string",
+          "summary": "Optional explanation, such as the token-limit escalation reason."
+        }
+      ],
+      "notes": [
+        {
+          "kind": "warning",
+          "title": "Failure rule.",
+          "text": "A connection, timeout, protocol, or other evaluation failure is a run error. It is never converted into `invoke_slow: false`."
+        }
+      ]
+    },
+    {
+      "id": "decision-client",
+      "name": "HlaDecisionModelClient",
+      "kind": "class",
+      "group": "decision",
+      "order": 2,
+      "tags": ["MVP"],
+      "summary": "TypeScript/Bun client for the external decision model service.",
+      "description": "Mirrors `LayaClient` and owns the named-pipe transport and line protocol.",
+      "generics": [],
+      "extends": [],
+      "implements": [],
+      "members": [
+        {
+          "kind": "constructor",
+          "signature": "constructor(pipeName: string, clientResponseTimeoutMs: number)",
+          "summary": "Creates a client for one connection.",
+          "details": [
+            "Configuration is passed in by `HlaRuntime`; the client performs no config file I/O.",
+            "`clientResponseTimeoutMs` bounds connection setup and each response wait."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "connect(): Promise<void>",
+          "summary": "Establishes the named-pipe connection.",
+          "details": [
+            "Resolves when the connection is ready."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "route(text: string, context?: string): Promise<DecisionResult>",
+          "summary": "Sends one request and resolves with the unchanged model result object.",
+          "details": [
+            "`context` defaults to the empty string `\"\"`.",
+            "One `route()` may be in flight per client; concurrent calls are rejected.",
+            "Connection, timeout, protocol, and other failures reject the promise and are never converted to `invoke_slow: false`."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "close(): Promise<void>",
+          "summary": "Closes the connection only.",
+          "details": [
+            "After `close()` or any connection, timeout, or protocol error, discard the instance.",
+            "Reconnect with a new instance; one instance serves one connection."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "kind": "info",
+          "title": "Transport boundary.",
+          "text": "Depends only on the named pipe `\\\\.\\pipe\\hla-local-decision-model` and its UTF-8 JSON-lines protocol. It does not manage or inspect the Python side or model process."
+        },
+        {
+          "kind": "todo",
+          "title": "TODO",
+          "text": "Replace the named pipe with a network API."
+        }
+      ]
+    },
+    {
+      "id": "hla-runtime",
+      "name": "HlaRuntime",
+      "kind": "class",
+      "group": "runtime",
+      "order": 1,
+      "tags": ["MVP"],
+      "summary": "The main HLA runtime; tests drive it end to end.",
+      "description": "It owns configuration, the logger root, the decision client, the `PerceptionStream`, the `ChatPerceptionSensor`, and the `FastLoop`.",
+      "generics": [],
+      "extends": [],
+      "implements": [],
+      "members": [
+        {
+          "kind": "constructor",
+          "signature": "constructor(configPath?: string)",
+          "summary": "Creates the runtime components without config file I/O or connecting.",
+          "details": [
+            "`configPath` defaults to `hla.config.json` at the project root."
+          ]
+        },
+        {
+          "kind": "field",
+          "signature": "readonly chatSensor: ChatPerceptionSensor",
+          "summary": "The public modular chat perception input.",
+          "details": [
+            "Tests call `chatSensor.receive(text, context)` to deliver a user message."
+          ]
+        },
+        {
+          "kind": "field",
+          "signature": "readonly fastLoop: FastLoop",
+          "summary": "The finite state machine that makes one decision per perception.",
+          "details": [
+            "Tests observe results through `fastLoop.__nextDecision()`."
+          ]
+        },
+        {
+          "kind": "field",
+          "signature": "readonly mainLogger: ConsolaInstance",
+          "summary": "The shared categorized logger root.",
+          "details": [
+            "Derive a category with `mainLogger.withTag(name)`.",
+            "Runtime components and the test runner share the same output setup."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "start(): Promise<void>",
+          "summary": "Initializes the runtime.",
+          "details": [
+            "Reads `hla.config.json` once if present; missing file or fields use hardcoded Bun defaults.",
+            "Config is Bun-only; Python and model settings are external.",
+            "Creates `HlaDecisionModelClient` with `pipeName` and `clientResponseTimeoutMs`.",
+            "Awaits `connect()`.",
+            "Creates the stream, starts the sensor on the stream, and starts the Fast Loop.",
+            "May be called once; after a failed start or `stop()` the instance cannot start again.",
+            "On failure, rejects and releases partially created resources; a connection failure is never a decision."
+          ]
+        },
+        {
+          "kind": "method",
+          "signature": "stop(): Promise<void>",
+          "summary": "Shuts down the runtime.",
+          "details": [
+            "Stops the chat sensor, closes the stream, waits for the Fast Loop to finish, and closes the decision client.",
+            "Idempotent; may be called more than once.",
+            "Rejects a pending `fastLoop.__nextDecision()` call.",
+            "The client is closed on shutdown regardless of whether evaluation produced a result."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "kind": "info",
+          "title": "Fast Loop ownership.",
+          "text": "`HlaRuntime` owns a separate `FastLoop` instance. The loop pops one perception while `IDLE`, evaluates it once in `EVALUATING`, delivers one `DecisionResult`, and returns to `IDLE`. The MVP executes neither simple reflex nor the slow loop."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Test usage pattern",
+          "description": "Register the debug wait, deliver one user message, await one result, then send the next perception.",
+          "code": "const hla = new HlaRuntime();\nconst testLog = hla.mainLogger.withTag(\"test\");\nawait hla.start();\ntry {\n  for (const testCase of batch) {\n    const pending = hla.fastLoop.__nextDecision();\n    hla.chatSensor.receive(testCase.text, testCase.context);\n    const result = await pending;\n\n    // Compare result.invoke_slow with testCase.expected.invoke_slow.\n    // Report result.route_source, result.score, result.ms, result.reason.\n  }\n} finally {\n  await hla.stop();\n}"
+        }
+      ]
+    },
+    {
+      "id": "fast-loop",
+      "name": "FastLoop",
+      "kind": "class",
+      "group": "runtime",
+      "order": 2,
+      "tags": ["MVP"],
+      "summary": "Finite state machine that evaluates one perception per cycle and returns to `IDLE`.",
+      "description": "The loop is active: it waits for and pops one perception in `IDLE`, evaluates it in `EVALUATING`, emits one `DecisionResult`, and returns to `IDLE`. State transitions are driven by the loop, not by tests.",
+      "generics": [],
+      "extends": [],
+      "implements": [],
+      "members": [
+        {
+          "kind": "method",
+          "signature": "__nextDecision(): Promise<DecisionResult>",
+          "summary": "Test-only debug interface for the next decision result.",
+          "details": [
+            "The `__` prefix marks a test-only interface.",
+            "Resolves after the result is produced and the loop returns to `IDLE`.",
+            "At most one call may be pending; a concurrent call is rejected.",
+            "A produced result or run error is held until the next registered wait.",
+            "A pending call rejects when `stop()` is called.",
+            "Rejects on evaluation failure and never resolves as `invoke_slow: false`."
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "kind": "info",
+          "title": "States.",
+          "text": "`IDLE` actively waits for and pops one perception from `PerceptionStream`. `EVALUATING` evaluates one perception and returns to `IDLE` after emitting the result."
+        },
+        {
+          "kind": "info",
+          "title": "Test rule.",
+          "text": "Register `__nextDecision()` before each `chatSensor.receive(...)` call."
+        },
+        {
+          "kind": "todo",
+          "title": "TODO after the decision result.",
+          "text": "Execute simple reflex, implement the slow loop, define post-decision policies, and define modular action outputs."
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "chat-perception-sensor",
+      "to": "perception-sensor",
+      "kind": "implements"
+    },
+    {
+      "from": "chat-perception-sensor",
+      "to": "chat-perception",
+      "kind": "produces"
+    },
+    {
+      "from": "chat-perception-sensor",
+      "to": "perception-stream",
+      "kind": "uses",
+      "label": "pushes into"
+    },
+    {
+      "from": "hla-runtime",
+      "to": "chat-perception-sensor",
+      "kind": "owns"
+    },
+    {
+      "from": "hla-runtime",
+      "to": "perception-stream",
+      "kind": "owns"
+    },
+    {
+      "from": "hla-runtime",
+      "to": "decision-client",
+      "kind": "owns"
+    },
+    {
+      "from": "hla-runtime",
+      "to": "fast-loop",
+      "kind": "owns"
+    },
+    {
+      "from": "fast-loop",
+      "to": "perception-stream",
+      "kind": "uses",
+      "label": "pops from"
+    },
+    {
+      "from": "fast-loop",
+      "to": "decision-client",
+      "kind": "uses",
+      "label": "evaluates with"
+    },
+    {
+      "from": "fast-loop",
+      "to": "decision-result",
+      "kind": "returns"
+    },
+    {
+      "from": "decision-client",
+      "to": "decision-result",
+      "kind": "returns"
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
+  const TYPE_KINDS = new Set(["interface", "class"]);
+  const MEMBER_KINDS = new Set(["field", "method", "constructor"]);
+  const NOTE_KINDS = new Set(["info", "warning", "todo"]);
+
+  function fail(message) {
+    throw new Error(message);
+  }
+
+  function isRecord(value) {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+  }
+
+  function expectRecord(value, path) {
+    if (!isRecord(value)) fail(path + " must be an object.");
+    return value;
+  }
+
+  function expectString(value, path) {
+    if (typeof value !== "string" || value.trim() === "") {
+      fail(path + " must be a non-empty string.");
+    }
+    return value;
+  }
+
+  function optionalString(value, path) {
+    if (value === undefined) return undefined;
+    if (typeof value !== "string") fail(path + " must be a string.");
+    return value;
+  }
+
+  function optionalNumber(value, path) {
+    if (value === undefined) return undefined;
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      fail(path + " must be a finite number.");
+    }
+    return value;
+  }
+
+  function optionalStringArray(value, path) {
+    if (value === undefined) return undefined;
+    if (!Array.isArray(value)) fail(path + " must be an array of strings.");
+    return value.map(function (item, index) {
+      if (typeof item !== "string" || item.trim() === "") {
+        fail(path + "[" + index + "] must be a non-empty string.");
+      }
+      return item;
+    });
+  }
+
+  function expectId(value, path, seen) {
+    const id = expectString(value, path);
+    if (!ID_PATTERN.test(id)) fail(path + " must match " + ID_PATTERN.source + ".");
+    if (seen.has(id)) fail(path + " duplicates id \"" + id + "\".");
+    seen.add(id);
+    return id;
+  }
+
+  function validateDoc(value) {
+    const root = expectRecord(value, "root");
+    if (root.schemaVersion !== 1) fail("schemaVersion must be 1.");
+
+    const documentMeta = expectRecord(root.document, "document");
+    expectString(documentMeta.title, "document.title");
+    optionalString(documentMeta.eyebrow, "document.eyebrow");
+    optionalString(documentMeta.subtitle, "document.subtitle");
+    optionalString(documentMeta.summary, "document.summary");
+    optionalString(documentMeta.designDocument, "document.designDocument");
+
+    if (!Array.isArray(root.groups) || root.groups.length === 0) {
+      fail("groups must be a non-empty array.");
+    }
+    const groupIds = new Set();
+    root.groups.forEach(function (groupValue, index) {
+      const path = "groups[" + index + "]";
+      const group = expectRecord(groupValue, path);
+      expectId(group.id, path + ".id", groupIds);
+      expectString(group.name, path + ".name");
+      optionalNumber(group.order, path + ".order");
+      optionalString(group.summary, path + ".summary");
+    });
+
+    if (!Array.isArray(root.types) || root.types.length === 0) {
+      fail("types must be a non-empty array.");
+    }
+    const typeIds = new Set();
+    root.types.forEach(function (typeValue, index) {
+      const path = "types[" + index + "]";
+      const type = expectRecord(typeValue, path);
+      expectId(type.id, path + ".id", typeIds);
+
+      expectString(type.name, path + ".name");
+      const kind = expectString(type.kind, path + ".kind");
+      if (!TYPE_KINDS.has(kind)) fail(path + ".kind must be \"interface\" or \"class\".");
+
+      const group = expectString(type.group, path + ".group");
+      if (!groupIds.has(group)) fail(path + ".group references unknown group \"" + group + "\".");
+
+      optionalNumber(type.order, path + ".order");
+      optionalStringArray(type.tags, path + ".tags");
+      optionalString(type.summary, path + ".summary");
+      optionalString(type.description, path + ".description");
+      optionalStringArray(type.generics, path + ".generics");
+      optionalStringArray(type.extends, path + ".extends");
+      optionalStringArray(type.implements, path + ".implements");
+
+      if (!Array.isArray(type.members)) fail(path + ".members must be an array.");
+      type.members.forEach(function (memberValue, memberIndex) {
+        const memberPath = path + ".members[" + memberIndex + "]";
+        const member = expectRecord(memberValue, memberPath);
+        const memberKind = expectString(member.kind, memberPath + ".kind");
+        if (!MEMBER_KINDS.has(memberKind)) {
+          fail(memberPath + ".kind must be \"field\", \"method\", or \"constructor\".");
+        }
+        expectString(member.signature, memberPath + ".signature");
+        optionalString(member.summary, memberPath + ".summary");
+        optionalStringArray(member.details, memberPath + ".details");
+        optionalStringArray(member.tags, memberPath + ".tags");
+      });
+
+      if (type.notes !== undefined) {
+        if (!Array.isArray(type.notes)) fail(path + ".notes must be an array.");
+        type.notes.forEach(function (noteValue, noteIndex) {
+          const notePath = path + ".notes[" + noteIndex + "]";
+          const note = expectRecord(noteValue, notePath);
+          const noteKind = expectString(note.kind, notePath + ".kind");
+          if (!NOTE_KINDS.has(noteKind)) {
+            fail(notePath + ".kind must be \"info\", \"warning\", or \"todo\".");
+          }
+          expectString(note.title, notePath + ".title");
+          expectString(note.text, notePath + ".text");
+        });
+      }
+
+      if (type.examples !== undefined) {
+        if (!Array.isArray(type.examples)) fail(path + ".examples must be an array.");
+        type.examples.forEach(function (exampleValue, exampleIndex) {
+          const examplePath = path + ".examples[" + exampleIndex + "]";
+          const example = expectRecord(exampleValue, examplePath);
+          expectString(example.title, examplePath + ".title");
+          optionalString(example.description, examplePath + ".description");
+          expectString(example.code, examplePath + ".code");
+        });
+      }
+    });
+
+    if (!Array.isArray(root.relations)) fail("relations must be an array.");
+    root.relations.forEach(function (relationValue, index) {
+      const path = "relations[" + index + "]";
+      const relation = expectRecord(relationValue, path);
+      const from = expectString(relation.from, path + ".from");
+      const to = expectString(relation.to, path + ".to");
+      if (!typeIds.has(from)) fail(path + ".from references unknown type \"" + from + "\".");
+      if (!typeIds.has(to)) fail(path + ".to references unknown type \"" + to + "\".");
+      if (from === to) fail(path + " must not relate a type to itself.");
+      expectString(relation.kind, path + ".kind");
+      optionalString(relation.label, path + ".label");
+    });
+
+    return value;
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
+
+  function inline(value) {
+    return escapeHtml(value)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function paragraphs(value) {
+    return value
+      .split(/\n\s*\n/)
+      .map(function (part) { return part.trim(); })
+      .filter(Boolean)
+      .map(function (part) { return "<p>" + inline(part) + "</p>"; })
+      .join("\n");
+  }
+
+  function bulletList(items) {
+    return "<ul class=\"detail-list\">\n" + items.map(function (item) {
+      return "  <li>" + inline(item) + "</li>";
+    }).join("\n") + "\n</ul>";
+  }
+
+  function cleanSignature(signature) {
+    return signature.trim().replace(/;+\s*$/, "");
+  }
+
+  const CODE_KEYWORDS = new Set([
+    "abstract", "as", "async", "await", "break", "case", "catch", "class", "const",
+    "constructor", "continue", "declare", "default", "delete", "do", "else", "enum",
+    "export", "extends", "false", "finally", "for", "from", "function", "get", "if",
+    "implements", "import", "in", "instanceof", "interface", "let", "new", "null", "of",
+    "private", "protected", "public", "readonly", "return", "set", "static", "super",
+    "switch", "this", "throw", "true", "try", "type", "typeof", "undefined", "var",
+    "void", "while", "yield"
+  ]);
+
+  function highlightCode(code) {
+    let out = "";
+    let i = 0;
+    while (i < code.length) {
+      const ch = code[i];
+      if (ch === "/" && code[i + 1] === "/") {
+        let j = code.indexOf("\n", i);
+        if (j === -1) j = code.length;
+        out += "<span class=\"tok-comment\">" + escapeHtml(code.slice(i, j)) + "</span>";
+        i = j;
+        continue;
+      }
+      if (ch === "/" && code[i + 1] === "*") {
+        const end = code.indexOf("*/", i + 2);
+        const j = end === -1 ? code.length : end + 2;
+        out += "<span class=\"tok-comment\">" + escapeHtml(code.slice(i, j)) + "</span>";
+        i = j;
+        continue;
+      }
+      if (ch === "\"" || ch === "'" || ch === "`") {
+        let j = i + 1;
+        while (j < code.length) {
+          if (code[j] === "\\") { j += 2; continue; }
+          if (code[j] === ch) { j++; break; }
+          j++;
+        }
+        out += "<span class=\"tok-string\">" + escapeHtml(code.slice(i, j)) + "</span>";
+        i = j;
+        continue;
+      }
+      if (/[0-9]/.test(ch)) {
+        let j = i + 1;
+        while (j < code.length && /[0-9.]/.test(code[j])) j++;
+        out += "<span class=\"tok-number\">" + escapeHtml(code.slice(i, j)) + "</span>";
+        i = j;
+        continue;
+      }
+      if (/[A-Za-z_$]/.test(ch)) {
+        let j = i + 1;
+        while (j < code.length && /[A-Za-z0-9_$]/.test(code[j])) j++;
+        const word = code.slice(i, j);
+        let cls = "";
+        if (CODE_KEYWORDS.has(word)) cls = "tok-keyword";
+        else if (/^[A-Z]/.test(word)) cls = "tok-type";
+        else if (/^\s*\(/.test(code.slice(j))) cls = "tok-function";
+        out += cls ? "<span class=\"" + cls + "\">" + escapeHtml(word) + "</span>" : escapeHtml(word);
+        i = j;
+        continue;
+      }
+      out += escapeHtml(ch);
+      i++;
+    }
+    return out;
+  }
+
+  function displayName(type) {
+    const generics = type.generics || [];
+    return generics.length > 0 ? type.name + "<" + generics.join(", ") + ">" : type.name;
+  }
+
+  function declaration(type) {
+    const keyword = type.kind === "interface" ? "export interface" : "export declare class";
+    let header = keyword + " " + displayName(type);
+
+    const extended = type.extends || [];
+    if (extended.length > 0) header += " extends " + extended.join(", ");
+
+    const implemented = type.implements || [];
+    if (implemented.length > 0) header += " implements " + implemented.join(", ");
+
+    const body = type.members.map(function (member) {
+      return "  " + cleanSignature(member.signature) + ";";
+    }).join("\n");
+    return header + " {\n" + body + (body ? "\n" : "") + "}";
+  }
+
+  function renderTags(tags) {
+    if (!tags || tags.length === 0) return "";
+    return tags.map(function (tag) {
+      return "<span class=\"tag\">" + escapeHtml(tag) + "</span>";
+    }).join("");
+  }
+
+  function renderNote(note) {
+    const cssClass =
+      note.kind === "todo" ? "note note-todo" : note.kind === "warning" ? "note note-warning" : "callout";
+    return "<div class=\"" + cssClass + "\"><strong>" + inline(note.title) + "</strong> " + inline(note.text) + "</div>";
+  }
+
+  function renderMember(member) {
+    const summary = member.summary ? "<p>" + inline(member.summary) + "</p>" : "";
+    const details = member.details && member.details.length > 0 ? bulletList(member.details) : "";
+    const tags = member.tags && member.tags.length > 0
+      ? "<div class=\"tag-row\">" + renderTags(member.tags) + "</div>"
+      : "";
+    return "<div class=\"member\">\n" +
+      "  <pre class=\"member-sig\">" + highlightCode(cleanSignature(member.signature)) + "</pre>\n" +
+      "  " + summary + "\n" +
+      "  " + details + "\n" +
+      "  " + tags + "\n" +
+      "</div>";
+  }
+
+  function renderExample(example) {
+    return "<div class=\"example\">\n" +
+      "  <h3>" + inline(example.title) + "</h3>\n" +
+      (example.description ? "  <p>" + inline(example.description) + "</p>\n" : "") +
+      "  <pre class=\"declaration\">" + highlightCode(example.code) + "</pre>\n" +
+      "</div>";
+  }
+
+  function renderCard(type) {
+    const previewMembers = type.members.slice(0, 4);
+    const preview = previewMembers.map(function (member) {
+      return "<li><code>" + highlightCode(cleanSignature(member.signature)) + "</code></li>";
+    }).join("");
+    const more = type.members.length > previewMembers.length
+      ? "<li class=\"more\">+" + (type.members.length - previewMembers.length) + " more members</li>"
+      : "";
+    const memberPreview = previewMembers.length > 0
+      ? "<ul class=\"member-preview\">" + preview + more + "</ul>"
+      : "";
+
+    return "<a class=\"type-card\" href=\"#type-" + type.id + "\">\n" +
+      "  <div class=\"card-top\"><span class=\"kind\">" + type.kind + "</span></div>\n" +
+      "  <h4>" + escapeHtml(displayName(type)) + "</h4>\n" +
+      (type.summary ? "  <p>" + inline(type.summary) + "</p>\n" : "") +
+      "  " + memberPreview + "\n" +
+      "  <span class=\"card-link\">View reference →</span>\n" +
+      "</a>";
+  }
+
+  function renderRelationList(doc, typeById) {
+    if (doc.relations.length === 0) {
+      return "<h3 id=\"relations\">Relations</h3>\n" +
+        "<p class=\"section-note\">No relations documented.</p>";
+    }
+
+    const items = doc.relations.map(function (relation) {
+      const from = typeById.get(relation.from);
+      const to = typeById.get(relation.to);
+      const label = relation.label || relation.kind;
+      return "<li data-kind=\"" + escapeHtml(relation.kind) + "\">\n" +
+        "  <a class=\"rel-type\" href=\"#type-" + from.id + "\"><code>" + escapeHtml(displayName(from)) + "</code></a>\n" +
+        "  <span class=\"rel-label\">" + inline(label) + "</span>\n" +
+        "  <a class=\"rel-type\" href=\"#type-" + to.id + "\"><code>" + escapeHtml(displayName(to)) + "</code></a>\n" +
+        "</li>";
+    }).join("\n");
+
+    return "<h3 id=\"relations\">Relations</h3>\n" +
+      "<p class=\"section-note\">Key relationships between the documented interfaces.</p>\n" +
+      "<ul class=\"relation-list\">\n" + items + "\n</ul>";
+  }
+
+  function renderNavigation(groups, grouped) {
+    const groupNavigation = groups.map(function (group) {
+      const links = (grouped.get(group.id) || []).map(function (type) {
+        return "    <li><a href=\"#type-" + type.id + "\">" + escapeHtml(displayName(type)) + "</a></li>";
+      }).join("\n");
+      return "<h2>" + escapeHtml(group.name) + "</h2>\n<ol>\n" + links + "\n</ol>";
+    }).join("\n");
+
+    return "<nav aria-label=\"Interface reference sections\">\n" +
+      "  <h2>Contents</h2>\n" +
+      "  <ol class=\"nav-top\">\n" +
+      "    <li><a href=\"#overview\">Overview</a></li>\n" +
+      "    <li><a href=\"#relations\">Relations</a></li>\n" +
+      "  </ol>\n" +
+      "  " + groupNavigation + "\n" +
+      "</nav>";
+  }
+
+  function renderOverview(groups, grouped, doc, typeById) {
+    const groupSections = groups.map(function (group) {
+      const cards = (grouped.get(group.id) || []).map(renderCard).join("\n");
+      return "<section class=\"group-block\" id=\"group-" + group.id + "\">\n" +
+        "  <div class=\"group-heading\">\n" +
+        "    <h3>" + escapeHtml(group.name) + "</h3>\n" +
+        (group.summary ? "    <p>" + inline(group.summary) + "</p>\n" : "") +
+        "  </div>\n" +
+        "  <div class=\"card-grid\">\n" + cards + "\n  </div>\n" +
+        "</section>";
+    }).join("\n\n");
+
+    const summary = doc.document.summary ? "<p class=\"lead\">" + inline(doc.document.summary) + "</p>" : "";
+    const stats = "<p class=\"stats\"><span><strong>" + doc.types.length + "</strong> types</span>" +
+      "<span><strong>" + groups.length + "</strong> groups</span>" +
+      "<span><strong>" + doc.relations.length + "</strong> relations</span></p>";
+
+    return "<section id=\"overview\">\n" +
+      "  <h2 class=\"section-title\">Interface Overview</h2>\n" +
+      "  " + summary + "\n" +
+      "  " + stats + "\n" +
+      "  <p class=\"section-note\">Each card links to its detailed reference below. The grouped cards provide the UML-like overview; the relation list shows key dependencies.</p>\n" +
+      "  " + groupSections + "\n" +
+      "</section>\n\n" +
+      "<hr class=\"rule\">\n\n" +
+      "<section class=\"relations-section\" aria-label=\"Relations\">\n" +
+      "  " + renderRelationList(doc, typeById) + "\n" +
+      "</section>";
+  }
+
+  function renderTypeDetail(type) {
+    const tags = renderTags(type.tags);
+    const notes = (type.notes || []).map(renderNote).join("\n");
+    const members = type.members.map(renderMember).join("\n");
+    const examples = (type.examples || []).map(renderExample).join("\n");
+
+    return "<section class=\"type-detail\" id=\"type-" + type.id + "\">\n" +
+      "  <h2 class=\"section-title\"><span class=\"kind\">" + type.kind + "</span> " + escapeHtml(displayName(type)) + "</h2>\n" +
+      (tags ? "  <div class=\"tag-row\">" + tags + "</div>\n" : "") +
+      (type.summary ? "  <p class=\"lead\">" + inline(type.summary) + "</p>\n" : "") +
+      "  <pre class=\"declaration\">" + highlightCode(declaration(type)) + "</pre>\n" +
+      (type.description ? "  " + paragraphs(type.description) + "\n" : "") +
+      (notes ? "  " + notes + "\n" : "") +
+      (type.members.length > 0
+        ? "  <h3>Members</h3>\n" + members
+        : "  <p class=\"member-empty\">No members documented.</p>") + "\n" +
+      (examples ? "  " + examples + "\n" : "") +
+      "</section>";
+  }
+
+  function renderHeader(meta) {
+    const designDocument = meta.designDocument
+      ? "<p class=\"meta\">Architecture, flow, and configuration: <a href=\"" + escapeHtml(meta.designDocument) + "\">design document</a></p>"
+      : "";
+    return (meta.eyebrow ? "  <p class=\"eyebrow\">" + escapeHtml(meta.eyebrow) + "</p>\n" : "") +
+      "  <h1>" + escapeHtml(meta.title) + "</h1>\n" +
+      (meta.subtitle ? "  <p class=\"subtitle\">" + escapeHtml(meta.subtitle) + "</p>\n" : "") +
+      "  <p class=\"meta\">Single-file interface reference · All data, styles, and renderer are inline · Edit only the <code>api-data</code> JSON block; no build step.</p>\n" +
+      "  " + designDocument;
+  }
+
+  function renderMain(doc, groups, grouped, sortedTypes, typeById) {
+    const details = sortedTypes.map(renderTypeDetail).join("\n\n<hr class=\"rule\">\n\n");
+    return renderOverview(groups, grouped, doc, typeById) + "\n\n<hr class=\"rule\">\n\n" + details +
+      "\n\n<footer>\n  HLA Minimum Viable Prototype · Rendered from the inline JSON data block · Design only; no implementation code yet.\n</footer>";
+  }
+
+  function showFatal(error) {
+    const message = error instanceof Error ? error.message : String(error);
+    document.title = "HLA Interface Reference - Render Error";
+    const top = document.getElementById("top");
+    if (top) {
+      top.innerHTML = "<p class=\"eyebrow\">HLA Interface Reference</p>\n<h1>Cannot render interface data</h1>";
+    }
+    const nav = document.getElementById("nav");
+    if (nav) nav.innerHTML = "";
+    const main = document.getElementById("main");
+    if (main) {
+      main.innerHTML = "<section class=\"type-detail\">\n" +
+        "  <h2 class=\"section-title\">Invalid inline JSON</h2>\n" +
+        "  <div class=\"note note-warning\"><strong>Render error.</strong> " + escapeHtml(message) + "</div>\n" +
+        "  <p>Edit only the JSON inside <code>&lt;script type=\"application/json\" id=\"api-data\"&gt;</code>, then reload this page.</p>\n" +
+        "</section>\n" +
+        "<footer>\n  HLA Minimum Viable Prototype · Inline interface data could not be rendered.\n</footer>";
+    }
+  }
+
+  function boot() {
+    try {
+      const dataElement = document.getElementById("api-data");
+      if (!dataElement) fail("Missing inline JSON block with id \"api-data\".");
+
+      let parsed;
+      try {
+        parsed = JSON.parse(dataElement.textContent || "");
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        fail("Invalid JSON: " + detail);
+      }
+
+      const doc = validateDoc(parsed);
+      const groups = doc.groups.slice().sort(function (a, b) {
+        return (a.order === undefined ? Number.MAX_SAFE_INTEGER : a.order) -
+          (b.order === undefined ? Number.MAX_SAFE_INTEGER : b.order);
+      });
+      const groupOrder = new Map(groups.map(function (group, index) { return [group.id, index]; }));
+
+      const sortedTypes = doc.types
+        .map(function (type, index) { return { type: type, index: index }; })
+        .sort(function (a, b) {
+          const aGroup = groupOrder.get(a.type.group);
+          const bGroup = groupOrder.get(b.type.group);
+          const groupDelta = (aGroup === undefined ? Number.MAX_SAFE_INTEGER : aGroup) -
+            (bGroup === undefined ? Number.MAX_SAFE_INTEGER : bGroup);
+          if (groupDelta !== 0) return groupDelta;
+          const aOrder = a.type.order === undefined ? Number.MAX_SAFE_INTEGER : a.type.order;
+          const bOrder = b.type.order === undefined ? Number.MAX_SAFE_INTEGER : b.type.order;
+          if (aOrder !== bOrder) return aOrder - bOrder;
+          return a.index - b.index;
+        })
+        .map(function (entry) { return entry.type; });
+
+      const grouped = new Map();
+      groups.forEach(function (group) { grouped.set(group.id, []); });
+      sortedTypes.forEach(function (type) {
+        const list = grouped.get(type.group);
+        if (list) list.push(type);
+      });
+
+      const typeById = new Map(doc.types.map(function (type) { return [type.id, type]; }));
+
+      document.title = doc.document.title;
+      const description = document.querySelector("meta[name=\"description\"]");
+      if (description) description.setAttribute("content", doc.document.summary || "");
+
+      const top = document.getElementById("top");
+      const nav = document.getElementById("nav");
+      const main = document.getElementById("main");
+      if (!top || !nav || !main) fail("Page shell is incomplete.");
+
+      top.innerHTML = renderHeader(doc.document);
+      nav.innerHTML = renderNavigation(groups, grouped);
+      main.innerHTML = renderMain(doc, groups, grouped, sortedTypes, typeById);
+    } catch (error) {
+      showFatal(error);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

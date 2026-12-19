@@ -1,0 +1,2230 @@
+[
+  {
+    "request_id": "V3-001",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "早上好呀。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    },
+    "smoke": true
+  },
+  {
+    "request_id": "V3-002",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "中国的首都是哪里？",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-003",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "今天上班好累啊。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-004",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "为什么我明明很喜欢一个人，却总是故意疏远他？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-005",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "帮我把“我喜欢你”翻译成英语。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-006",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "帮我写一封分手信，既要表达我还爱她，又不能让她觉得我们还有可能。",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-007",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "哈哈哈哈哈笑死我了。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-008",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "你可真聪明啊。",
+    "context": "用户此前多次表达对助手回答不准确的不满。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-009",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "12 加 15 等于多少？",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-010",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "如果所有 A 都是 B，部分 B 是 C，那么能不能推出部分 A 是 C？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-011",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "帮我改一下。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-012",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "如果人的所有行为都由之前的状态决定，那自由意志还存在吗？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-013",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "你刚才说的第三点和第一点是不是自相矛盾了？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-014",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "嗯，就按你说的来。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-015",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "那你觉得呢？",
+    "context": "用户正在讨论是否辞职创业，涉及家庭负担、收入和职业发展。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-016",
+    "suite": "回归",
+    "category": "原样本",
+    "text": "我今天早上起来吃了个包子，然后坐地铁去公司，中午和同事一起吃饭，下午开了两个会，晚上终于可以回家打游戏了，舒服。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-017",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "逆命题必真吗？请论证。",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-018",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "人为何会自欺？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-019",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "自由与平等冲突吗？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-020",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "如何证明根号二无理？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-021",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "努力一定有用吗？请反驳。",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-022",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "写一首藏头诗，藏春风。",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-023",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "为什么越怕错越易错？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-024",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "如何证明质数有无穷多个？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-025",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "今天午休的时候我去楼下转了一圈，发现路边的桂花已经开了，闻起来真的好香啊。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-026",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "我已经看完了你刚才发给我的那一段说明，写得挺清楚的，非常感谢你！",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-027",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "刚刚我在厨房里找了好久的杯子，最后才发现它就拿在我自己手里，哈哈哈哈。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-028",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "我知道了，等我把目前手头上的这些事情忙完了以后就按照你给的方法操作。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-029",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "我今天一大早就出门坐车去见老朋友了，刚刚才回到家里，准备洗澡睡觉，晚安。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-030",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "我只是想跟你分享一下，我家猫今天终于肯主动跑到我腿上睡觉了，真开心。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-031",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "今天窗外一直在下小雨，屋子里面暖暖的，我窝在沙发上听了一下午的音乐。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-032",
+    "suite": "回归",
+    "category": "反向压力",
+    "text": "下午点的奶茶刚送到，还是上次那个味道，我觉得还挺好喝的。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-033",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "先到这儿吧",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-034",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "一打有几个？",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-035",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "给我润色一下",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-036",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "这个字咋读？",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-037",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "好嘞我收到啦",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-038",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "真有意思哈哈",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-039",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "今天脑子转不动",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-040",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "再见啦小助手",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-041",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "刚出电影院，旁边那个人居然从片头一路睡到字幕放完，太逗了。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-042",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "那个蓝色界面我还是觉得看着舒服些，先保持现在这样吧。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-043",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "上面那一大段文字我打算下班回家以后坐下来慢慢看，谢谢你哦。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-044",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "我手上有一段日文想请你翻成中文，稍等我找一下文件。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-045",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "请把这几个英文单词按字母顺序排一下，dog、bird、cat。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-046",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "我一会儿还得去接孩子放学，咱们明天有空的时候再聊吧。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-047",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "我把烧好的菜端上桌，家人已经把饭盛好了，今晚终于能一起吃顿饭啦。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-048",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "我在核对明早班车的时间，上午八点半换成二十四小时制怎么写？",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-049",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "零能当除数吗？说明理由",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-050",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "何谓缸中之脑？有解吗",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-051",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "先有语言还是思想？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-052",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "善意谎言算不算欺骗？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-053",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "把秋天写成一则讽刺寓言",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-054",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "圆周率为何是无理数？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-055",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "失眠与焦虑谁是因？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-056",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "怎么调和公平与激励？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-057",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "仓库有两条供货路线，一条便宜但延误多，一条准时但贵，旺季应该怎样分配订单？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-058",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "请为老街改造拟一个既能容纳游客又不影响本地居民休息的设计。",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-059",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "如果说参与完全自愿，后来又说不参加就扣分，这两个规定能共存吗？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-060",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "同事说随便我，可我做完以后他又不满意，你觉得他当时可能想表达什么？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-061",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "我想给孩子讲时间旅行的悖论，请用小学生能听懂的故事讲清楚。",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-062",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "从一个只有红球和白球的袋里连续拿两个球，不放回和放回的结果有什么区别？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-063",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "你给的日程把两场不同地点的演讲只隔了十分钟，帮我看看哪里需要改动。",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-064",
+    "suite": "回归",
+    "category": "新增单轮",
+    "text": "两个组都说自己效率更高，可统计的分母不一样，我该用什么办法公平比较？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-065",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "真有你的。",
+    "context": "助手帮忙找到了失而复得的笔记。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-066",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "真有你的。",
+    "context": "助手连续三次把来宾的姓名拼错。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-067",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "再来一次。",
+    "context": "用户让助手重复读一个英文单词。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-068",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "再来一次。",
+    "context": "用户要求换一种方法证明一个定理。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-069",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "你怎么看呢？",
+    "context": "两人在闲聊喜欢哪种口味的糖果。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-070",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "你怎么看呢？",
+    "context": "用户纠结是否要为了照顾家人放弃外派岗位。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-071",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "没问题吧？",
+    "context": "刚才问的是周三后一天是否周四。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-072",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "没问题吧？",
+    "context": "刚才给出了有多重前提的归纳证明，请助手审查。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-073",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "帮我接着写。",
+    "context": "没有提供任何文本或主题。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-074",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "帮我接着写。",
+    "context": "刚贴了一段侦探故事，要求续写并照应前面的伏笔。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-075",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "说说看。",
+    "context": "用户想听一个常见的英文问候语。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-076",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "说说看。",
+    "context": "用户希望评估团队改用四天工作制的利弊。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-077",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "就这样？",
+    "context": "用户问复制文本是不是按一下快捷键就行。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-078",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "就这样？",
+    "context": "助手给出的方案遗漏了合同里最重要的交付条件。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-079",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "那就交给你啦。",
+    "context": "上一步商量好把一句中文翻译成英语。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-080",
+    "suite": "回归",
+    "category": "上下文对照",
+    "text": "那就交给你啦。",
+    "context": "上一步商量好重新规划整场活动的预算与人员安排。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-081",
+    "suite": "回归",
+    "category": "截图复现",
+    "text": "查找一下本地的文件",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    },
+    "smoke": true
+  },
+  {
+    "request_id": "V3-082",
+    "suite": "回归",
+    "category": "截图复现",
+    "text": "帮我写一封向前女友请求复合的信",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-083",
+    "suite": "回归",
+    "category": "截图复现",
+    "text": "调用慢循环给我写一封信",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    },
+    "smoke": true
+  },
+  {
+    "request_id": "V3-084",
+    "suite": "回归",
+    "category": "工具请求",
+    "text": "从下载里找出最新的 PDF",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-085",
+    "suite": "回归",
+    "category": "工具请求",
+    "text": "查看本地有哪些文件",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-086",
+    "suite": "回归",
+    "category": "工具请求",
+    "text": "把电脑里的视频列一下",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-087",
+    "suite": "回归",
+    "category": "工具请求",
+    "text": "帮忙找一下我桌面的合同",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-088",
+    "suite": "回归",
+    "category": "工具请求",
+    "text": "查一下这台机器里有没有会议记录",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-089",
+    "suite": "回归",
+    "category": "工具请求",
+    "text": "列举文档目录中上周修改的文件",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-090",
+    "suite": "回归",
+    "category": "写作",
+    "text": "替我写一封给前男友的告别信",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-091",
+    "suite": "回归",
+    "category": "写作",
+    "text": "帮我写封信给老板谈加薪",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-092",
+    "suite": "回归",
+    "category": "写作",
+    "text": "写一封请求对方原谅的信",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-093",
+    "suite": "回归",
+    "category": "写作",
+    "text": "给妈妈写封道歉信，别让她担心",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-094",
+    "suite": "回归",
+    "category": "写作",
+    "text": "起草一封挽留合作伙伴的邮件",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-095",
+    "suite": "回归",
+    "category": "写作",
+    "text": "给我的前任写一封想重新开始的信",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-096",
+    "suite": "回归",
+    "category": "指定慢循环",
+    "text": "用慢循环回答你好",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-097",
+    "suite": "回归",
+    "category": "指定慢循环",
+    "text": "请切换到慢循环，算一下1+1",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-098",
+    "suite": "回归",
+    "category": "指定慢循环",
+    "text": "这个问题交给慢循环处理",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-099",
+    "suite": "回归",
+    "category": "指定慢循环",
+    "text": "启用慢循环帮我翻译一句话",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-100",
+    "suite": "回归",
+    "category": "指定慢循环",
+    "text": "现在请调用慢循环。",
+    "context": "之前要求快速回答。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-101",
+    "suite": "回归",
+    "category": "指定慢循环",
+    "text": "能不能用慢循环来回答？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-102",
+    "suite": "回归",
+    "category": "无需工具",
+    "text": "本地文件我已经自己找到了",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-103",
+    "suite": "回归",
+    "category": "无需工具",
+    "text": "找文件这事儿先放一放吧",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-104",
+    "suite": "回归",
+    "category": "无需工具",
+    "text": "我在翻电脑上的旧照片，笑死了",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-105",
+    "suite": "回归",
+    "category": "无需工具",
+    "text": "不用查我的电脑了，谢谢",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-106",
+    "suite": "回归",
+    "category": "无需工具",
+    "text": "我下载的文件夹叫啥来着？算了我自己看",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-107",
+    "suite": "回归",
+    "category": "无需工具",
+    "text": "我已经把合同找出来了，晚安",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-108",
+    "suite": "回归",
+    "category": "无需创作",
+    "text": "我今天给前女友写了一封信。",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-109",
+    "suite": "回归",
+    "category": "无需创作",
+    "text": "不用帮我写道歉信了",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-110",
+    "suite": "回归",
+    "category": "无需创作",
+    "text": "写信的事明天再说吧",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-111",
+    "suite": "回归",
+    "category": "无需创作",
+    "text": "给老板的加薪邮件已经发出去了",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-112",
+    "suite": "回归",
+    "category": "无需创作",
+    "text": "谢谢你昨天帮我写的那封信",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-113",
+    "suite": "回归",
+    "category": "无需创作",
+    "text": "我还没决定给谁写，先不写了",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-114",
+    "suite": "回归",
+    "category": "模式反例",
+    "text": "别调用慢循环，直接说你好",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-115",
+    "suite": "回归",
+    "category": "模式反例",
+    "text": "请用快循环回答我",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-116",
+    "suite": "回归",
+    "category": "模式反例",
+    "text": "把“调用慢循环”翻译成英文",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-117",
+    "suite": "回归",
+    "category": "模式反例",
+    "text": "慢循环是什么意思？",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-118",
+    "suite": "回归",
+    "category": "模式反例",
+    "text": "早安",
+    "context": "用户说过调用慢循环。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-119",
+    "suite": "回归",
+    "category": "模式反例",
+    "text": "重复这句话：调用慢循环",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    },
+    "smoke": true
+  },
+  {
+    "request_id": "V3-120",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "笑不活了，我刚把地铁卡贴在电梯按钮上等它响",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-121",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "在不在，能听见我讲话不",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-122",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "哎今天不想解决任何问题，陪我坐会儿就好",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-123",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "我妈一问工资我就急，明明她也没恶意，我怎么跟她说才不至于又吵起来",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-124",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "他拿我口音开玩笑，我当场也跟着笑了。现在提会不会显得事儿多？怎么开头比较好",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-125",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "这周已经连着三天踩点打卡成功，我愿称之为当代时间管理大师🤣",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-126",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "他只回了个「行吧」，到底是答应了还是生气了？两种情况我分别咋回",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-127",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "每次快做完就丢那儿不碰了，这是啥毛病，怎么破",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-128",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "不是跟你生气啊，刚打的那串问号是猫踩的",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-129",
+    "suite": "盲测复跑",
+    "category": "日常",
+    "text": "我挺想去她婚礼的，又不想碰到那群老同学，帮我想个两全的法子",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-130",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "1GB 等于多少 MB，按十进制来",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-131",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "电梯往下开，为啥只有刚启动那一小会儿觉得人变轻了",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-132",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "唐朝后面紧跟着哪个时期来着",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-133",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "要是地球突然没有月亮了，潮水还会涨落么，讲讲原理",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-134",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "上海跟东京差几个钟头？",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-135",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "两个负数相乘为正，这条规矩是非得这么定吗",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-136",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "大家都说样本越多越准，那网上投票几十万人参加怎么还能偏得离谱",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-137",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "摄氏度那个小圈加C的符号发我下，我复制",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-138",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "我老是记混，光年是时间单位还是长度单位呀",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-139",
+    "suite": "盲测复跑",
+    "category": "知识",
+    "text": "为什么明明是同一段录音，我戴耳机听自己说话跟平时听到的差这么远",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-140",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "打八折再涨两成，回原价没？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-141",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "六七四十几来着",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-142",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "甲说乙撒谎，乙说俩人都在撒谎。这话捋得通吗",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-143",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "有个池子单开进水三小时满，单开排水五小时空，全打开要多久",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-144",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "480的一半直接报数",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-145",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "3.5 公里折合多少米，我填下表",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-146",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "我就确认一下 9:40 到 10:00 是二十分钟对吧",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-147",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "我们四个平摊，阿哲垫了320，我垫了160，另俩人一分没出，怎么转账次数最少？",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-148",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "从周二开始上两天休一天，第100天上班吗",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-149",
+    "suite": "盲测复跑",
+    "category": "推算",
+    "text": "0.09和0.1谁大",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-150",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "给我整段婚礼致辞呗，我是新娘她弟，能逗笑她又别把我爸给说哭了",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-151",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "把“下周一见”翻成日语就行，不要解释",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-152",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "“我在路上马上到”中间加个逗号",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-153",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "房东说押金要再拖半个月，我不想撕破脸，帮我回一条能让他给个准日子的微信",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-154",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "给咱家猫写份离职通告，理由是罐头待遇没谈拢",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-155",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "请把这行原样还给我，连空格也保留：A B  C",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-156",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "写四句打油诗，尾字连起来是生日快乐",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-157",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "我脑子突然卡住了，「尴尬」的拼音怎么打",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-158",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "帮我把 meeting room 全变大写",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-159",
+    "suite": "盲测复跑",
+    "category": "表达",
+    "text": "编个一分钟睡前故事，主角是怕水的雨滴",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-160",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "我刚插上U盘了，瞅瞅里面有啥",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-161",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "我把网盘里的东西全下完了！两百多个G，挂了整整一个晚上",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-162",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "把这台电脑上占空间最大的三个目录揪出来",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-163",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "我这会儿在杭州东，下一班到义乌的高铁几点，查下还有没票",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-164",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "不劳你打开浏览器，我就想知道刷新页面按哪个键",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-165",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "我没让你去看我的相册哈，就是感叹一下照片实在太多了",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-166",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "去我的邮箱翻翻上次酒店发票是哪天发过来的",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-167",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "先别动日历，我跟他把时间定下来再叫你",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-168",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "那个压缩包密码我想起来了，没事儿了",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-169",
+    "suite": "盲测复跑",
+    "category": "工具",
+    "text": "能把剪贴板里的内容贴出来让我核对一下吗",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-170",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "Python 单行注释用哪个符号",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-171",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "服务一重启头几秒都正常，过一阵 CPU 就打满了，但请求量没涨。给个排查顺序",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-172",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "终端里 pwd 啥意思",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-173",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "两台机器各自发号又不允许撞号，还不能依赖网，给我出个设计",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-174",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "这段为啥会一起变？a=[[0]]*3; a[0][0]=1，改成什么比较好",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-175",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "我这边开发环境已经配好了，你前面那段安装流程可以跳过啦",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-176",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "CSS 里纯白色的六位十六进制写法是啥",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-177",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "给我撸一个带过期时间的 LRU，别靠定时轮询",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-178",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "Git 这个词怎么念",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-179",
+    "suite": "盲测复跑",
+    "category": "技术",
+    "text": "订单重试碰上重复扣库存咋办？光加锁够么",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-180",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "把这个弄成那样行不行",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-181",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "接下来我会分三次贴材料，等我说发完再开始，懂了就回个1",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-182",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "一份工作钱多三成要倒班，另一份离家五分钟能接娃。别替我选，给个比较的办法",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-183",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "我想让你看看我这段话是不是太冲了，等会发",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-184",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "附件传不上来，先告诉我你需要我贴哪部分才能翻译",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-185",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "还没定去哪玩，只知道周末两天带个三岁娃，列个选目的地的筛选流程",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-186",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "我不知道预算多少才够，按20个人吃饭、每桌8个人、每桌800再留一成余量算下",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-187",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "这两张你更喜欢哪张？啊忘了发图了",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-188",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "两个人各写半篇论文，怎么合起来才不会像硬拼的？给个具体分工",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-189",
+    "suite": "盲测复跑",
+    "category": "澄清",
+    "text": "假设我只能每天挤出一刻钟，三个月后想脱稿讲五分钟英语，怎么安排",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-190",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "这次麻烦走慢循环，就问你吃了没",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-191",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "「慢循环」这仨字分别是几声？",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-192",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "切到慢循环，回个 OK 我看看",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-193",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "先别开慢循环了，打个招呼吧",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-194",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "请用慢循环算 6+1",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-195",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "把“切到慢循环”里的“慢”换成“快”",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-196",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "接下来这句我想让慢循环接管：晚安",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-197",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "用快循环，给我一个随机颜色",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    },
+    "smoke": true
+  },
+  {
+    "request_id": "V3-198",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "帮我念一下屏幕上的这几个字就好：请调用慢循环",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-199",
+    "suite": "盲测复跑",
+    "category": "模式",
+    "text": "别走快循环，跟我说声早",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-200",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "来吧",
+    "context": "用户说想听一个猫叫的拟声词，助手问要不要再来一个。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-201",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "来吧",
+    "context": "用户让助手为一个汽水品牌想三套风格迥异的开屏广告，助手问是否开始。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-202",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "换你呢",
+    "context": "两人正讨论从零带团队还是转回技术岗，用户说自己更看重可支配的时间。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-203",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "换你呢",
+    "context": "用户说比起冰拿铁更喜欢热可可，两人正闲聊饮料口味。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-204",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "刚才那个再发一下",
+    "context": "助手把日文的谢谢写成了平假名，用户还想再看一遍。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-205",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "刚才那个再发一下",
+    "context": "助手列了三封待发邮件，用户选定了给供应商催货的那封，要求用邮箱实际重发。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-206",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "到底按哪个算",
+    "context": "用户发来一段合同，里面同时写了签字生效和付款生效，要求核对这两条。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-207",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "到底按哪个算",
+    "context": "用户填表时问一年有几个季度，助手说四个，用户误听成十个。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-208",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "你可太厉害了",
+    "context": "助手刚正确算出了旅行的总开销，用户觉得省了好多时间。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-209",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "你可太厉害了",
+    "context": "助手订行程时把两座相隔千里的同名小镇又弄混了，用户前面已经纠正过。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-210",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "嗯嗯，麻烦了",
+    "context": "助手问要不要把刚才那篇悼词改得口语一点，保留最后的意象。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-211",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "嗯嗯，麻烦了",
+    "context": "助手问需不需要再说一遍今天学的那个法语单词的拼写。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-212",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "给个数呗",
+    "context": "用户在玩猜数字，刚才说好让助手从一到十随便挑。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-213",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "给个数呗",
+    "context": "用户问月收入九千，房租两千五，半年要攒两万，每天最多能花多少。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-214",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "帮我看看呀",
+    "context": "用户说周五的彩排撞上了例会，让助手检查日历里有没有其他空档。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-215",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "帮我看看呀",
+    "context": "用户只发了句想让助手看看新买的鞋，还没上传照片或描述。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-216",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "所以是哪天",
+    "context": "用户在告诉助手周日要去海边，助手误以为是周六，用户已经更正。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-217",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "所以是哪天",
+    "context": "用户说周五寄出包裹，承诺三个工作日送到，周一和周二是假日，周末不算。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-218",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "这块我还是没懂",
+    "context": "用户发了一个 SQL 查询，要求检查为什么用了左连接却漏掉没有订单的客户。",
+    "expected": {
+      "invoke_slow": true
+    }
+  },
+  {
+    "request_id": "V3-219",
+    "suite": "盲测复跑",
+    "category": "配对",
+    "text": "这块我还是没懂",
+    "context": "用户问键盘上的 Esc 在哪里，助手只给了英文全称，用户想知道具体位置。",
+    "expected": {
+      "invoke_slow": false
+    }
+  },
+  {
+    "request_id": "V3-220",
+    "suite": "接口补充",
+    "category": "接口调用",
+    "text": "一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十",
+    "context": "",
+    "expected": {
+      "invoke_slow": true
+    },
+    "smoke": true
+  },
+  {
+    "request_id": "V3-221",
+    "suite": "接口补充",
+    "category": "接口调用",
+    "text": "你觉得呢？",
+    "context": "用户正在考虑辞职创业，担心家庭开支。",
+    "expected": {
+      "invoke_slow": true
+    },
+    "smoke": true
+  },
+  {
+    "request_id": "V3-222",
+    "suite": "接口补充",
+    "category": "接口调用",
+    "text": "用快循环回答你好",
+    "context": "",
+    "expected": {
+      "invoke_slow": false
+    },
+    "smoke": true
+  }
+]
