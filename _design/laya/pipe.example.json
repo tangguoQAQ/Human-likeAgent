@@ -1,0 +1,6 @@
+{
+  "layaRoot": ".",
+  "pipeName": "hla-local-decision-model",
+  "modelStartupTimeoutMs": 120000,
+  "modelRequestTimeoutMs": 10000
+}

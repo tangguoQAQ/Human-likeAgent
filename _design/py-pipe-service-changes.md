@@ -1,6 +1,6 @@
 # Python 端命名管道服务修改文档
 
-状态：待确认。范围：外部 Python 服务。Bun 客户端与测试运行器不在本文范围。
+状态：已实现，见 [服务启动与联调](laya/PIPE.md)。范围：外部 Python 服务。Bun 客户端与测试运行器不在本文范围。
 
 ## 1. 目标
 
@@ -13,7 +13,7 @@
 
 - 复用 `_design/laya/laya_client.py`，不修改其协议和接口。
 - 复用 `_design/laya/route_v3.py`，不修改模型入口。
-- 新增一个外部 Python 服务脚本；脚本路径和文件名待确认。
+- 服务入口为 `_design/laya/pipe_service.py`。
 - Python 服务使用自己的本机配置和默认值；不读取 Bun 的 `hla.config.json`。
 
 ## 3. 配置
@@ -41,7 +41,7 @@ Python 侧字段：
 - 没有 Python 本机配置文件时，有默认值的字段使用硬编码默认值；由于 `layaRoot` 没有默认值，初始化报错并强制要求提供 Python 本机配置文件。
 - JSON 非法、字段类型错误或值非法：写入标准错误并以非零码退出；不创建模型进程和管道。
 - 缺少 `pywin32`：写入标准错误并以非零码退出。
-- TODO: 确定 Python 侧本机配置文件的名称/路径。
+- 配置文件默认为服务脚本同目录的 `pipe.local.json`，也可通过首个命令行参数指定。
 
 ## 4. 启动顺序
 
@@ -103,9 +103,3 @@ Python 侧字段：
 - 管道权限定制、访问认证。
 - 非 Windows 传输。
 - Bun 侧 `HlaDecisionModelClient`、测试运行器和结果报告。
-
-## 10. 待确认
-
-- Python 服务脚本的路径和文件名。
-- Python 侧本机配置文件的名称/路径。
-- 本机 `layaRoot` 的实际值。

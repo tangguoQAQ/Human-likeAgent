@@ -1,0 +1,7 @@
+/.venv/
+__pycache__/
+_design/laya/.gpu/
+_design/laya/weights/
+_design/laya/pipe.local.json
+_design/laya/predictions_v3.json
+_design/laya/eval_v3.npy
